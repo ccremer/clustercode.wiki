@@ -1,0 +1,31 @@
+## Variables
+
+KEY                   | Type   | Default                | Description
+:---                  | ---    | :---                   | :---
+CC_MEDIA_INPUT_DIR    | String | `/input`               | The root path of your input folder. See below.
+CC_MEDIA_OUTPUT_DIR   | String | `/output`              | The root path of your output folder.
+CC_PROFILE_DIR        | String | `/profiles`            | The root path of your profiles directory.
+CC_TRANSCODE_TEMP_DIR | String | `/var/tmp/clustercode` | The location of the temporary files during conversion.
+
+## Media Input Directory
+
+clustercode recursively scans this folder for new video files that need encoding. But, don't just mount your whole library here! clustercode supports prioritized tasks, meaning that you can control the order of the conversions. But to find out which order, you need to create **subdirectories** with the number as priority and put your videos in here. Examples:
+
+* `/input/movie1.mp4` will **not** work!
+* `/input/0/movie1.mp4` **will** work.
+* `/input/1/movie2.mkv` will be converted before `/input/0/movie1.mp4`
+
+Now if you don't care about the order, just mount everything in `/input/0/your-movie-lib-here`. But here is another example, which might make sense.
+
+* `/input/0/movies/loopdaeD.mkv`
+* `/input/1/series/sgnikiV/season1/ep1.mp4`
+
+Now, every TV episode will be picked up before all movies. If another cluster member is currently converting the last video in `/input/1/`, then clustercode will start looking in `/input/0`. The numbers do not need to be subsequent, but the higher it is, the higher the priority. Only use positive integers, so `/input/0` is your least important input folder, ever! However the priority number does not make the conversion faster in any way. Also, note thate the input directories **need write permissions**
+
+## Media Output Directory
+
+The converted video files will be stored here. But only after they have been successfully encoded. There are strategies how the cleanup exactly happens and which directory structure within is being applied. See [cleanup strategies](Cleanup Settings) for more details.
+
+## Profile Directory
+
+The profiles are stored here. At first run, `default.ffmpeg` and `x265.ffmpeg` will be created here. The default uses common x264 parameters for `ffmpeg` and is the last resort for profiles if others couldn't be matched.
