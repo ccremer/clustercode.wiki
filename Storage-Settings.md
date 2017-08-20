@@ -29,3 +29,8 @@ The converted video files will be stored here. But only after they have been suc
 ## Profile Directory
 
 The profiles are stored here. At first run, `default.ffmpeg` and `x265.ffmpeg` will be created here. The default uses common x264 parameters for `ffmpeg` and is the last resort for profiles if others couldn't be matched.
+
+
+## Temporary Directory
+
+This is where the currently processing video file is being created. In Docker containers the files are stored with the image filesystem by default, rather than a tmpfs in /tmp, which consumes RAM. If you have special storage needs, you can mount it from outside. If a container stops during conversion, this directory will not get cleaned and the conversion process cannot resume from where it left.
