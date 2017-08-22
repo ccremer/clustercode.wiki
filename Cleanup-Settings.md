@@ -9,7 +9,7 @@ CC_CLEANUP_CHOWN_USERID | Integer | `0` | The user id when changing file owner (
 
 ## Enabled Cleanup Strategies
 
-Specify a space-separated list of strategies that should be applied after encoding.
+Specify a space-separated list of strategies that should be applied after encoding. You should specify at least `MARK_SOURCE` and `UNIFIED_OUTPUT`, otherwise clustercode will not behave as you'd expect.
 
 ## Overwrite
 
