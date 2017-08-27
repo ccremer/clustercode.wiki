@@ -22,6 +22,14 @@ Now if you don't care about the order, just mount everything in `/input/0/your-m
 
 Now, every TV episode will be picked up before all movies. If another cluster member is currently converting the last video in `/input/1/`, then clustercode will start looking in `/input/0`. The numbers do not need to be subsequent, but the higher it is, the higher the priority. Only use positive integers, so `/input/0` is your least important input folder, ever! However the priority number does not make the conversion faster in any way. Also, note thate the input directories **need write permissions**
 
+Ideally every cluster member has access to the same library, meaning that it's a shared storage (NFS, GlusterFS etc). If you have a cluster member that has additional or different video files to convert, mount them in another priority. Example:
+
+* Member A has `movies` and `series`, which are on a NFS share.
+* Member B has `movies`, `series` and `anime`, but `anime` is local storage.
+* Let's assume that series are more important, you end up with this structure: `/input/0/movies`, `/input/1/series`. Now mount in member B another directory: `/input/2/anime`.
+
+Of course, only Member B will encode the anime files, as A doesn't have access to. The way clustercode checks if another task is currently being processed by a node is to compare the relative file paths, e.g. `0/movies/a-movie.mkv`. With different priorities it is ensured that the same video is not being processed multiple times.
+
 ## Media Output Directory
 
 The converted video files will be stored here. But only after they have been successfully encoded. There are strategies how the cleanup exactly happens and which directory structure within is being applied. See [cleanup strategies](Cleanup Settings) for more details.
