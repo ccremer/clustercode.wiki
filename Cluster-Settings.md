@@ -19,7 +19,7 @@ The cluster exchanges information and tasks via the [JGroups](http://jgroups.org
 
 ## Initial Hosts
 
-When clustercode starts, it tries to contact this list of hosts and connect to them. You can specify multiple IPv4, IPv6 or DNS hostnames in the form of `node-1[7600],node-2[7600]`.
+When clustercode starts, it tries to contact this list of hosts and connect to them. You can specify multiple IPv4, IPv6 or DNS hostnames in the form of `node-1[7600],node-2[7600]` in `CC_CLUSTER_JGROUPS_TCP_INITIAL_HOSTS`. Don't specify `localhost` anymore.
 
 ## External Address
 
