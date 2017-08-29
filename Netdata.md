@@ -1,0 +1,30 @@
+## Overview
+
+Clustercode 1.1 has a netdata plugin which gets the percentage, fps and bitrate of the current conversion progress.
+
+![netdata](https://user-images.githubusercontent.com/12159026/29828526-3f32304c-8cdd-11e7-8fcb-e81b5edb468a.png)
+
+## Installation
+
+1. Install netdata
+2. On your netdata server, execute:
+```sh
+wget https://github.com/BrainDoctor/netdata/raw/clustercode/node.d/clustercode.node.js -O /usr/libexec/netdata/node.d/clustercode.node.js
+```
+3. Open your editor (nano, vim, gedit, etc) and create `/etc/netdata/node.d/clustercode.conf`. In your Distro it might not be `/etc/netdata`, but search for `node.d` in netdata's config
+4. Paste and modify contents:
+```json
+{
+    "enable_autodetect": false,
+    "update_every": 2,
+    "nodes": [
+        {
+            "name": "node-1",
+            "hostname": "node-1.ip.or.dns",
+            "update_every": 2,
+            "progress_api": "/api/v1/progress/ffmpeg"
+        }
+    ]
+}
+```
+5. Restart netdata service with `service netdata restart`
