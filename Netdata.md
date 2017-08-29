@@ -27,7 +27,7 @@ wget https://github.com/BrainDoctor/netdata/raw/clustercode/node.d/clustercode.n
     ]
 }
 ```
-5. Modify `/usr/share/netdata/web/dashboard_info.js` with your editor and append the following section **before** the last closing tag `};` at the end of the file :
+5. [Optional] Modify `/usr/share/netdata/web/dashboard_info.js` with your editor and append the following section **before** the last closing tag `};` at the end of the file :
 ```javascript
     ,
     'clustercode.progress.percentage': {
