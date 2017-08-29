@@ -2,9 +2,10 @@
 
 KEY | Type | Default | Description
 :--- | --- | :--- | :---
-CC_TRANSCODE_CLI | String | /usr/bin/ffmpeg | The path to the ffmpeg binary.
-CC_TRANSCODE_IO_REDIRECTED | Boolean | false | The root path of your output folder.
-CC_TRANSCODE_DEFAULT_FORMAT | String | .mkv | The default container file format if not overridden by a profile.
+CC_TRANSCODE_CLI | String | `/usr/bin/ffmpeg` | The path to the ffmpeg binary.
+CC_TRANSCODE_IO_REDIRECTED | Boolean | `false` | The root path of your output folder.
+CC_TRANSCODE_DEFAULT_FORMAT | String | `.mkv` | The default container file format if not overridden by a profile.
+CC_TRANSCODE_TYPE | Enum | `FFMPEG` | The type of Encoder. Available encoders: `FFMPEG`, `HANDBRAKE`
 
 ## CLI
 
@@ -12,7 +13,7 @@ Currently, only `ffmpeg` is supported. It needs to be installed on the system, t
 
 ## IO Redirection
 
-When `ffmpeg` is invoked, by default the output is not displayed in the console of the clustercode process. You can enable it to debug problems with a profile or video file.
+When `ffmpeg` is invoked, by default the output is not displayed in the console of the clustercode process. You can enable it to debug problems with a profile or video file, however, the REST API will not be able to get the progress information.
 
 ## Default file format
 
