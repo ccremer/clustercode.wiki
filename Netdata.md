@@ -20,7 +20,7 @@ wget https://github.com/BrainDoctor/netdata/raw/clustercode/node.d/clustercode.n
     "nodes": [
         {
             "name": "node-1",
-            "hostname": "node-1.ip.or.dns",
+            "hostname": "node-1.ip.or.dns:7700",
             "update_every": 2,
             "progress_api": "/api/v1/progress/ffmpeg"
         }
