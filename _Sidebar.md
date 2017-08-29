@@ -1,4 +1,5 @@
-* [Home](home)  
+* [Home](home)
+* [Installation](Installation)
 * Settings
   * [Storage](Storage-Settings)
   * [Scan](Scan-Settings)
