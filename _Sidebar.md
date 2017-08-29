@@ -1,5 +1,6 @@
 * [Home](home)
 * [Installation](Installation)
+  * [Netdata](Netdata)
 * Settings
   * [Storage](Storage-Settings)
   * [Scan](Scan-Settings)
