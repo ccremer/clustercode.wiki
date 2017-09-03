@@ -1,6 +1,7 @@
 * [Home](home)
 * [Installation](Installation)
   * [Netdata](Netdata)
+  * [Upgrade instructions](Upgrading)
 * Settings
   * [Storage](Storage-Settings)
   * [Scan](Scan-Settings)
