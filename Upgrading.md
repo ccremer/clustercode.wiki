@@ -2,9 +2,9 @@ This page covers the general instructions on how to upgrade to newer versions. N
 
 ## Preparation
 
-1. Read the release notes
+1. Read the release notes.
 2. Add or modify the settings that changed or were added in the new version either in `clustercode.properties` (windows) or as env variables in your `docker-compose.yml` (docker/linux) file.
-3. On **ALL** nodes (even arbiter nodes) pull the latest version by running `docker pull braindoctor/clustercode:latest`
+3. On **ALL** nodes (even arbiter nodes) pull the latest version by running `docker pull braindoctor/clustercode:latest`.
 
 ## Upgrading
 
@@ -14,3 +14,4 @@ This page covers the general instructions on how to upgrade to newer versions. N
 
 ### Windows
 1. Download the binaries and replace `clustercode.jar` with the one in the zip file.
+2. Restart the nodes by running `clustercode.cmd`.
