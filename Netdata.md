@@ -1,6 +1,6 @@
 ## Overview
 
-Clustercode 1.1 has a netdata plugin which gets the percentage, fps and bitrate of the current conversion progress.
+Clustercode 1.1 has a netdata plugin which gets the percentage, fps and bitrate of the current conversion progress. **This plugin works only with ffmpeg-based nodes!**
 
 ![netdata](https://user-images.githubusercontent.com/12159026/29828526-3f32304c-8cdd-11e7-8fcb-e81b5edb468a.png)
 
