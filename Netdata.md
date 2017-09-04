@@ -13,7 +13,7 @@ Clustercode 1.1 has a netdata plugin which gets the percentage, fps and bitrate 
 wget https://github.com/BrainDoctor/netdata/raw/clustercode/node.d/clustercode.node.js -O /usr/libexec/netdata/node.d/clustercode.node.js
 ```
 4. Open your editor (nano, vim, gedit, etc) and create `/etc/netdata/node.d/clustercode.conf`. In your Distro it might not be `/etc/netdata`, but search for `node.d` in netdata's config
-5. Paste and modify hostname and job name:
+5. Paste and modify hostname and job name. Make sure the API is reachable on the configured port.
 ```json
 {
     "enable_autodetect": false,
@@ -21,7 +21,7 @@ wget https://github.com/BrainDoctor/netdata/raw/clustercode/node.d/clustercode.n
     "nodes": [
         {
             "name": "node-1",
-            "hostname": "node-1.ip.or.dns:7700",
+            "hostname": "node-1.ip.or.dns:8080",
             "update_every": 2,
             "progress_api": "/api/v1/progress/ffmpeg"
         }
