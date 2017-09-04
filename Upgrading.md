@@ -1,4 +1,4 @@
-This page covers the general instructions on how to upgrade to newer versions. Note that when you perform the upgrade, you will lose all current encoding jobs.
+This page covers the general instructions on how to upgrade to newer versions. Note that when you perform the upgrade, you will lose all current encoding jobs. The whole cluster needs to run on the same version. Running the cluster with different versions is not supported and will not work. So, each time you upgrade, prepare for a cold restart of the cluster.
 
 ## Preparation
 
