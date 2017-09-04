@@ -6,13 +6,14 @@ Clustercode 1.1 has a netdata plugin which gets the percentage, fps and bitrate 
 
 ## Installation
 
-1. Install netdata
-2. On your netdata server, execute:
+1. Install netdata according to their instructions.
+2. Install nodejs. If you package manager complains about legacy `node`, try installing `nodejs`.
+3. On your netdata server, execute:
 ```sh
 wget https://github.com/BrainDoctor/netdata/raw/clustercode/node.d/clustercode.node.js -O /usr/libexec/netdata/node.d/clustercode.node.js
 ```
-3. Open your editor (nano, vim, gedit, etc) and create `/etc/netdata/node.d/clustercode.conf`. In your Distro it might not be `/etc/netdata`, but search for `node.d` in netdata's config
-4. Paste and modify hostname and job name:
+4. Open your editor (nano, vim, gedit, etc) and create `/etc/netdata/node.d/clustercode.conf`. In your Distro it might not be `/etc/netdata`, but search for `node.d` in netdata's config
+5. Paste and modify hostname and job name:
 ```json
 {
     "enable_autodetect": false,
@@ -27,11 +28,11 @@ wget https://github.com/BrainDoctor/netdata/raw/clustercode/node.d/clustercode.n
     ]
 }
 ```
-5. [Optional] Modify `/usr/share/netdata/web/dashboard_info.js` with your editor and append the following section **before** the last closing tag `};` at the end of the file :
+6. [Optional] Modify `/usr/share/netdata/web/dashboard_info.js` with your editor and append the following section **before** the last closing tag `};` at the end of the file :
 ```javascript
     ,
     'clustercode.progress.percentage': {
         valueRange: "[0, 100]"
     }
 ```
-6. Restart netdata service with `service netdata restart`
+7. Restart netdata service with `service netdata restart`
