@@ -33,10 +33,17 @@ The file extensions will be according to the profile.
 
 ### Mark Source
 
-Specify `MARK_SOURCE` to create the dummy file in the input folder. If this file exists, clustercode knows that the media file has already been processed and can be skipped in the next scan. Examples:
+Specify `MARK_SOURCE` to create the dummy file in the input folder next to the source file. If this file exists, clustercode knows that the media file has already been processed and can be skipped in the next scan. Examples:
 
 * For `/input/0/movie1.mp4` a file named `/input/0/movie1.mp4.done` will be created.
 * For `/input/0/series/sgnikiV/ep1.mp4` a file named `/input/0/series/sgnikiV/ep1.mp4.done` will be created.
+
+### Mark Source Dir
+
+Specify `MARK_SOURCE_DIR` to create a dummy file similar to "Mark Source", but in its own directory specified by setting key `CC_CLEANUP_MARK_SOURCE_DIR`. This strategy will leave your input folders as they are. You could then mount the input folders as read-only, provided you change the default value for `CC_CLEANUP_MARK_SOURCE_DIR` (which is `/input/done`. Examples:
+
+* For `/input/0/movie1.mp4` a file named `/input/done/0/movie1.mp4.done` will be created.
+* For `/input/0/series/sgnikiV/ep1.mp4` a file named `/input/done/0/series/sgnikiV/ep1.mp4.done`  will be created.
 
 ### Delete Source
 
